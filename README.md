@@ -34,6 +34,12 @@ The legacy app still owns the source of truth — nothing about how it works cha
 
 > ✅ **Status:** everything below is built and working, right now — SQL Server schema, CDC Sink, GenAI enrichment, embeddings, the AI Agent, the SQL ETL write-back, both halves of the web app, and the "point this at your own servers" provisioning flow. Nothing in this README is aspirational.
 
+## 🪞 How this is different from Quill
+
+A fair question once someone's seen [RavenDB Quill](https://ravendb.net): *"what's the difference between this and Quill?"*
+
+This demo is the mechanism, not the product. It's the "under the hood" view — CDC Sink, GenAI enrichment, embeddings, and an AI Agent, each wired up and toggled independently, on top of a real legacy database — meant to show a customer **what's possible and how to build it themselves**, with or without Quill. **Quill is a ready-made platform built on top of those same primitives** (plus the agent runtime, hosting, admin UI, and end-user channels around them), so a customer doesn't have to assemble the pieces at all. Nothing shown here is Quill-exclusive — it's all available on plain RavenDB.
+
 ## 🗂️ The data model
 
 <details>
@@ -242,6 +248,8 @@ The two panels are deliberately styled after their real-world counterparts, so i
 Each panel has a live status footer (host/URL, database, table/collection count, a green/red dot) and a short "Learn more" blurb up top. The RavenDB panel's footer also has an **Open Studio ↗** link straight to that server's Studio, in a new tab.
 
 The page itself never scrolls — it's pinned to the browser's viewport height. Each panel scrolls independently instead, with a thin, theme-matched scrollbar, so both panels' headers and footers (connection status, admin buttons) stay visible no matter how far you've scrolled into either one's content.
+
+Between the two panels sits a small **layout divider** with two arrow buttons — push toward SQL Server or toward RavenDB to collapse the other side down to a slim edge rail and focus full-screen on just that panel (handy when presenting one side in detail). The collapsed panel's rail always carries its own **⇆ back to split** button, so there's never a dead end — either click restores the 50/50 split.
 
 ### 🩺 The SQL Server panel
 

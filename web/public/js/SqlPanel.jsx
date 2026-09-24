@@ -7,14 +7,17 @@ function SqlMainContent() {
   return <SqlRecordDetail />;
 }
 
-function SqlPanel() {
+function SqlPanel({ collapsed, onRestore }) {
   const { t } = useI18n();
   const { status, loading } = useStatus("/api/sql/status");
   const [connectionModalOpen, setConnectionModalOpen] = React.useState(false);
   const [cdcLogOpen, setCdcLogOpen] = React.useState(false);
 
   return (
-    <section className="panel panel-sql">
+    <section className={`panel panel-sql ${collapsed ? "panel-collapsed" : ""}`}>
+      <button type="button" className="panel-restore-rail" onClick={onRestore} title={t("layout.backToSplit")}>
+        {t("layout.restoreSql")}
+      </button>
       <SqlProvider>
         <div className="panel-heading">
           <svg className="sql-icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">

@@ -34,6 +34,12 @@ A aplicação legada continua sendo a fonte da verdade — nada em como ela func
 
 > ✅ **Status:** tudo abaixo está construído e funcionando, agora mesmo — schema do SQL Server, CDC Sink, enriquecimento por GenAI, embeddings, o AI Agent, a escrita de volta via SQL ETL, as duas metades da aplicação web, e o fluxo de provisionamento "aponte isso pros seus próprios servidores". Nada neste README é aspiracional.
 
+## 🪞 Em que isso difere do Quill
+
+Uma pergunta justa depois que alguém já viu o [RavenDB Quill](https://ravendb.net): *"qual é a diferença entre isso e o Quill?"*
+
+Essa demo é o mecanismo, não o produto. É o "por baixo do capô" — CDC Sink, enriquecimento por GenAI, embeddings e um AI Agent, cada um montado e ligado/desligado de forma independente, em cima de um banco legado de verdade — feita pra mostrar a um cliente **o que é possível e como construir isso na mão**, com ou sem o Quill. **O Quill é uma plataforma pronta, construída em cima dessas mesmas peças** (mais o runtime do agente, hospedagem, painel admin e os canais de atendimento ao redor delas), então o cliente não precisa montar nada sozinho. Nada do que aparece aqui é exclusivo do Quill — tudo está disponível no RavenDB puro.
+
 ## 🗂️ O modelo de dados
 
 <details>
@@ -242,6 +248,8 @@ Os dois painéis são estilizados deliberadamente parecidos com seus equivalente
 Cada painel tem um rodapé de status ao vivo (host/URL, banco, contagem de tabelas/coleções, um ponto verde/vermelho) e um resuminho expansível "Learn more" no topo. O rodapé do painel do RavenDB também tem um link **Abrir Studio ↗** direto pro Studio daquele servidor, numa nova aba.
 
 A página em si nunca rola — ela fica fixa na altura da viewport do navegador. Cada painel rola de forma independente, com uma scrollbar fina e combinando com o tema, então o cabeçalho e o rodapé dos dois painéis (status de conexão, botões administrativos) continuam visíveis não importa o quanto você tenha rolado o conteúdo de qualquer um deles.
+
+Entre os dois painéis fica um pequeno **divisor de layout** com duas setas — empurre em direção ao SQL Server ou ao RavenDB pra colapsar o outro lado até uma faixa fina na borda e focar em tela cheia só naquele painel (útil pra apresentar um lado em detalhe). A faixa do painel colapsado sempre traz seu próprio botão **⇆ voltar pra split**, então nunca fica sem saída — qualquer um dos dois cliques restaura o split 50/50.
 
 ### 🩺 O painel do SQL Server
 

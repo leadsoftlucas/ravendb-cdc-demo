@@ -1,10 +1,13 @@
-function RavenPanel() {
+function RavenPanel({ collapsed, onRestore }) {
   const { t } = useI18n();
   const { status, loading } = useStatus("/api/raven/status");
   const [connectionModalOpen, setConnectionModalOpen] = React.useState(false);
 
   return (
-    <section className="panel panel-ravendb">
+    <section className={`panel panel-ravendb ${collapsed ? "panel-collapsed" : ""}`}>
+      <button type="button" className="panel-restore-rail" onClick={onRestore} title={t("layout.backToSplit")}>
+        {t("layout.restoreRaven")}
+      </button>
       <div className="panel-heading">
         <img
           className="raven-icon"

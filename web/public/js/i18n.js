@@ -78,6 +78,12 @@ const STRINGS = {
 
     "raven.panelTitle": "Adoption Portal",
     "raven.connectionSettingsTitle": "Configure RavenDB connection",
+
+    "layout.sqlOnly": "Focus SQL Server — hide the RavenDB panel",
+    "layout.ravenOnly": "Focus RavenDB — hide the SQL Server panel",
+    "layout.backToSplit": "Back to split view",
+    "layout.restoreSql": "⇆ Microsoft SQL Server",
+    "layout.restoreRaven": "⇆ Adoption Portal (RavenDB)",
     "raven.statPetsTreated": "Pets treated by this clinic",
     "raven.statAvailable": "Available for adoption",
     "raven.statQueryTime": "Query time",
@@ -246,6 +252,12 @@ const STRINGS = {
 
     "raven.panelTitle": "Portal de Adoção",
     "raven.connectionSettingsTitle": "Configurar conexão do RavenDB",
+
+    "layout.sqlOnly": "Focar no SQL Server — esconder o painel do RavenDB",
+    "layout.ravenOnly": "Focar no RavenDB — esconder o painel do SQL Server",
+    "layout.backToSplit": "Voltar para a visão dividida",
+    "layout.restoreSql": "⇆ Microsoft SQL Server",
+    "layout.restoreRaven": "⇆ Portal de Adoção (RavenDB)",
     "raven.statPetsTreated": "Pets atendidos por esta clínica",
     "raven.statAvailable": "Disponíveis para adoção",
     "raven.statQueryTime": "Tempo de consulta",
