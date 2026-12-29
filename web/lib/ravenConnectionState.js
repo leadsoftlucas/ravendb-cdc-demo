@@ -8,15 +8,17 @@
 
 function fromEnv() {
   return {
-    url: (process.env.RAVENDB_URL || "http://127.0.0.1:8725").replace(/\/$/, ""),
+    url: (process.env.RAVENDB_URL || "http://127.0.0.1:8727").replace(/\/$/, ""),
     database: process.env.RAVENDB_DATABASE || "CDC-Demo",
     environment: process.env.RAVENDB_ENVIRONMENT || "Local",
   };
 }
 
 let current = null;
-let aiConnectionStringName = "Server Wide Connection String, GenAI";
-let embeddingsConnectionStringName = "Server Wide Connection String, TextEmbedding";
+let aiConnectionStringName =
+  process.env.RAVENDB_AI_CONNECTION_STRING || "Server Wide Connection String, OpenAI GenAI";
+let embeddingsConnectionStringName =
+  process.env.RAVENDB_EMBEDDINGS_CONNECTION_STRING || "Server Wide Connection String, OpenAI TextEmbeddings";
 
 function getRavenConnectionConfig() {
   if (!current) current = fromEnv();
